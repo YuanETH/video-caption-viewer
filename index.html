@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PickGift · 视频标注</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;background:#101418;color:#eff4f6}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:22px clamp(14px,3vw,32px) 35px}
+header,.controls,.readout{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:23px;margin:0} button,select{font:inherit;color:inherit;background:#252f37;border:1px solid #43525d;border-radius:6px;padding:7px 10px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}select{max-width:100%}
+#command,.muted{color:#aebdc6}#command{margin:12px 0}
+.stage{border:1px solid #34414a;border-radius:12px;overflow:hidden;background:#192127}
+video{display:block;width:100%;height:min(52vh,560px);background:#080a0c}
+.panel{padding:14px 16px}.readout{font-variant-numeric:tabular-nums}
+#caption{min-height:3em;margin:10px 0;color:#eff4f6;line-height:1.5}
+#timeline{height:34px;position:relative;background:#101418;border-radius:5px;cursor:pointer}
+.segment{position:absolute;top:4px;height:26px;border:1px solid #192127;padding:0 3px;overflow:hidden;background:#296c5c;color:white;font-size:12px;border-radius:4px}
+.segment:nth-child(even){background:#325d80}.segment.active{background:#98ebbd;color:#10281a}
+#playhead{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;pointer-events:none}
+#scrubber{width:100%;margin:7px 0 0;accent-color:#98ebbd}
+ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:5px}
+ol button{display:grid;grid-template-columns:8em 1fr;width:100%;text-align:left;gap:8px;background:#1b232a}
+ol button.active{border-color:#98ebbd;color:#aef1ca}.interval{font-variant-numeric:tabular-nums;color:#aebdc6;font-size:.85em}
+#error{color:#ffb7ab;margin:8px 0 0}
+</style>
+<main>
+<header><h1>PickGift · 视频标注</h1><div class="controls">
+<button id="prev" aria-label="上一个视频">←</button>
+<select id="episode" aria-label="视频"></select>
+<button id="next" aria-label="下一个视频">→</button>
+<button id="language" aria-label="切换标注语言">EN</button>
+</div></header>
+<p id="command"></p>
+<div class="stage">
+<video id="video" controls playsinline preload="metadata"></video>
+<div class="panel">
+<div class="readout"><strong>Caption 时间轴</strong><span id="clock" class="muted"></span></div>
+<p id="caption"></p>
+<div id="timeline"><div id="playhead"></div></div>
+<input id="scrubber" type="range" min="0" max="0" step="0.001" value="0" aria-label="播放位置">
+<p id="error" role="status" hidden></p>
+</div></div>
+<ol id="segments" aria-label="Caption 片段"></ol>
+</main>
+<script type="module" src="./viewer.js"></script>
+</html>

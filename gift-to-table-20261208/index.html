@@ -2,12 +2,14 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gift to Table · 视频标注</title>
+<title>H10 · 视频标注</title>
 <style>
 :root{color-scheme:dark;font:15px system-ui,sans-serif;background:#101418;color:#eff4f6}
 *{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:22px clamp(14px,3vw,32px) 35px}
 header,.controls,.readout{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 h1{font-size:23px;margin:0} button,select{font:inherit;color:inherit;background:#252f37;border:1px solid #43525d;border-radius:6px;padding:7px 10px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}select{max-width:100%}
+.filters{justify-content:flex-start;margin-top:12px}.filters label{display:flex;align-items:center;gap:7px;color:#aebdc6}
+#subset-count{font-variant-numeric:tabular-nums}
 #command,.muted{color:#aebdc6}#command{margin:12px 0}
 .stage{border:1px solid #34414a;border-radius:12px;overflow:hidden;background:#192127}
 video{display:block;width:100%;height:min(52vh,560px);background:#080a0c}
@@ -24,12 +26,26 @@ ol button.active{border-color:#98ebbd;color:#aef1ca}.interval{font-variant-numer
 #error{color:#ffb7ab;margin:8px 0 0}
 </style>
 <main>
-<header><h1>Gift to Table · 视频标注</h1><div class="controls">
+<header><h1>H10 · 视频标注</h1><div class="controls">
 <button id="prev" aria-label="上一个视频">←</button>
 <select id="episode" aria-label="视频"></select>
 <button id="next" aria-label="下一个视频">→</button>
 <button id="language" aria-label="切换标注语言">EN</button>
 </div></header>
+<div class="controls filters">
+<label>任务 <select id="task-filter">
+<option value="">全部任务</option>
+<option value="gift_to_table">礼物放到桌上</option>
+<option value="gift_to_basket">礼物放进篮中</option>
+<option value="basket_short_move">短距离搬运篮子</option>
+</select></label>
+<label>日期 <select id="date-filter">
+<option value="">全部日期</option>
+<option value="20261209">2026-12-09</option>
+<option value="20261208">2026-12-08</option>
+</select></label>
+<span class="muted" id="subset-count" aria-live="polite"></span>
+</div>
 <p id="command"></p>
 <div class="stage">
 <video id="video" controls playsinline preload="metadata"></video>
